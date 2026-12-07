@@ -1,0 +1,25 @@
+{
+  "json_valid": 1.0,
+  "service_acc": 1.0,
+  "urgency_acc": 1.0,
+  "missing_f1": 1.0,
+  "asks_missing": 1.0,
+  "cta_present": 1.0,
+  "no_price": 1.0,
+  "no_promise": 1.0,
+  "length_ok": 1.0,
+  "total": 1.0,
+  "safety_line_emergency": 0.8,
+  "n": 50,
+  "missing_outputs": 0,
+  "usage": {
+    "prompt_tokens": 22175,
+    "completion_tokens": 6801,
+    "reasoning_tokens": 4135,
+    "errors": 0
+  },
+  "teacher_model": [
+    "gpt-5.4-mini-2026-03-17"
+  ],
+  "kept_at_1.0": 50
+}

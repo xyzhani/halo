@@ -1,0 +1,30 @@
+{
+  "leads_planned": 4000,
+  "teacher_rows": 4000,
+  "kept": 3919,
+  "dropped": 81,
+  "train": 3723,
+  "val": 196,
+  "val_seeds": [
+    1038,
+    1039
+  ],
+  "drop_reasons (a row can have several)": {
+    "over_ask": 67,
+    "asks_missing": 13,
+    "no_price": 1
+  },
+  "usage": {
+    "prompt_tokens": 2142518,
+    "completion_tokens": 535642,
+    "reasoning_tokens": 313242
+  },
+  "est_cost_usd": 4.0173,
+  "teacher_model": [
+    "gpt-5.4-mini-2026-03-17"
+  ],
+  "requested_model": "gpt-5.4-mini",
+  "reasoning_effort": "low",
+  "prompt": "teacher/prompt.md v2.1",
+  "generator": "v2.1"
+}

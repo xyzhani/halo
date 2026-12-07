@@ -5,38 +5,46 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-hf
+- Model: Qwen/Qwen3-4B-Instruct-2507
+- Category (optimization tracks): n/a
+- Reference row (optimization tracks): n/a
+- Best-use tracks: lovable
+- Team lead: @xyzhani
+- Branch of the public fork that holds the final code: competition
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Halo Coach post-trains Qwen3-4B-Instruct-2507 with Halo's SFT script (LoRA r64, one H200) to answer one incoming
+message to a local home-services business with a JSON object: service, urgency, missing details and a short first
+reply. The reply asks only for what is missing, invites a booking, gives one safety step in an emergency and never
+quotes prices or promises arrival times. Training data is synthetic (template leads plus harder LLM-written leads)
+with teacher replies kept only when they pass the same auto-scorer used for evaluation. All code is in
+`halo-coach/`; Halo itself is unchanged. The Lovable app is a public coach for Halo training logs.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Lead-reply score (mean of 9 auto checks, `halo-coach/eval/score.py`) on `hard_test_v1`, 307 held-out leads
+written by a different model in styles never used in training: base 0.811, Halo Coach 0.993. Greedy decoding,
+bf16, one H200, training seed 42.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+bash halo-coach/eval/reproduce.sh xyzhani1/halo-coach-qwen3-4b-lora hard /tmp/halo-coach-eval
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One GPU (measured on H200). `base` in place of the repo id scores the base model.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Halo (whitecircle/halo) and its Qwen3-4B LoRA example config; Qwen/Qwen3-4B-Instruct-2507.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+All training data is synthetic, so the in-distribution validation score is flattered; the hard test uses a
+different generator and styles. Labels on LLM-written sets come from two agreeing models, not humans. The model
+drafts replies for a person to send and knows nothing about a real business. English, US-style home services only.
 
 ## Acknowledgment
 

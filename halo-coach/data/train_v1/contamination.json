@@ -1,0 +1,13 @@
+{
+  "train_n": 4000,
+  "eval_n": 300,
+  "seed_overlap": [],
+  "exact_overlap": 0,
+  "near_dup_threshold": 0.8,
+  "near_dup": 0,
+  "near_dup_rate": 0.0,
+  "near_dup_examples": [],
+  "raw_max_jaccard_mean": 0.2261,
+  "skeleton_dup_rate": 0.0,
+  "pass": true
+}

@@ -1,0 +1,22 @@
+{
+  "json_valid": 1.0,
+  "service_acc": 1.0,
+  "urgency_acc": 1.0,
+  "missing_f1": 1.0,
+  "asks_missing": 0.9968,
+  "cta_present": 1.0,
+  "no_price": 0.9998,
+  "no_promise": 1.0,
+  "length_ok": 1.0,
+  "total": 0.9996,
+  "safety_line_emergency": 0.8788,
+  "over_ask_rate": 0.0168,
+  "n": 4000,
+  "missing_outputs": 0,
+  "usage": {
+    "prompt_tokens": 2142518,
+    "completion_tokens": 535642,
+    "reasoning_tokens": 313242
+  },
+  "est_cost_usd": 4.0173
+}

@@ -1,0 +1,21 @@
+{
+  "leads": 858,
+  "kept": 788,
+  "drop_reasons": {
+    "no_promise": 1,
+    "safety_line": 63,
+    "over_ask": 7,
+    "asks_missing": 1
+  },
+  "teacher": "gpt-5.4-mini",
+  "usage": {
+    "prompt_tokens": 500452,
+    "completion_tokens": 128825
+  },
+  "urgency_kept": {
+    "soon": 314,
+    "flexible": 97,
+    "emergency": 377
+  },
+  "est_cost_usd": 0.955
+}

@@ -1,0 +1,21 @@
+{
+  "n": 400,
+  "done": 400,
+  "kept": 307,
+  "drops": {
+    "kept": 307,
+    "label_disagree": 93
+  },
+  "usage": {
+    "prompt_tokens": 257859,
+    "completion_tokens": 92007,
+    "or_cost": 0
+  },
+  "urgency": {
+    "emergency": 129,
+    "soon": 95,
+    "flexible": 83
+  },
+  "writer": "oa:gpt-5.5",
+  "checker": "oa:gpt-5.4"
+}
