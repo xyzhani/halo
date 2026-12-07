@@ -26,7 +26,12 @@ with teacher replies kept only when they pass the same auto-scorer used for eval
 
 Lead-reply score (mean of 9 auto checks, `halo-coach/eval/score.py`) on `hard_test_v1`, 307 held-out leads
 written by a different model in styles never used in training: base 0.811, Halo Coach 0.993. Greedy decoding,
-bf16, one H200, training seed 42.
+bf16, one H200, training seed 42. A second training seed (run 3) scores 0.994.
+
+Extra checks (`halo-coach/results/RESULTS.md`): on 153 real human-written posts from Home Improvement Stack
+Exchange, base 0.722 vs ours 0.951. General skills, base vs ours: MMLU (342) 0.652 vs 0.722, GSM8K (250) 0.724
+vs 0.888, IFEval prompt-strict (250) 0.836 vs 0.816. Training speed with Halo efficiency metrics (run 3): 15,240
+tokens/s, peak GPU memory 25.09 GB.
 
 ## How to reproduce
 
@@ -38,13 +43,16 @@ One GPU (measured on H200). `base` in place of the repo id scores the base model
 
 ## What it builds on
 
-Halo (whitecircle/halo) and its Qwen3-4B LoRA example config; Qwen/Qwen3-4B-Instruct-2507.
+Halo (whitecircle/halo) and its Qwen3-4B LoRA example config; Qwen/Qwen3-4B-Instruct-2507; Home Improvement
+Stack Exchange posts via flax-sentence-embeddings/stackexchange_title_body_jsonl (CC BY-SA, real-text test only);
+EleutherAI lm-evaluation-harness.
 
 ## Limits
 
 All training data is synthetic, so the in-distribution validation score is flattered; the hard test uses a
-different generator and styles. Labels on LLM-written sets come from two agreeing models, not humans. The model
-drafts replies for a person to send and knows nothing about a real business. English, US-style home services only.
+different generator and styles. Labels on LLM-written sets come from two agreeing models, not humans. On real
+human-written text the score is lower (0.951) and urgency is the weakest check (0.830); 3 of 153 real posts got a
+trade outside the 16. IFEval is 2 points below base. The model drafts replies for a person to send and knows nothing about a real business. English, US-style home services only.
 
 ## Acknowledgment
 

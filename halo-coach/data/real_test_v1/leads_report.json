@@ -1,0 +1,37 @@
+{
+ "candidates": 480,
+ "kept": 153,
+ "drops": {
+  "not_request": 289,
+  "kept": 153,
+  "label_disagree": 38
+ },
+ "urgency": {
+  "soon": 102,
+  "flexible": 45,
+  "emergency": 6
+ },
+ "service": {
+  "garage_doors": 21,
+  "hvac": 9,
+  "landscaping": 8,
+  "plumbing": 18,
+  "locksmith": 8,
+  "roofing": 12,
+  "water_damage": 5,
+  "painting": 6,
+  "appliance_repair": 14,
+  "pest_control": 12,
+  "electrical": 14,
+  "chimney": 11,
+  "fencing": 2,
+  "window_glass": 6,
+  "cleaning": 1,
+  "pool_spa": 6
+ },
+ "labeler": "oa:gpt-5.5",
+ "checker": "oa:gpt-5.4",
+ "source": "flax-sentence-embeddings/stackexchange_title_body_jsonl : diy.stackexchange.com.jsonl.gz",
+ "license": "CC BY-SA (Stack Exchange user content); source site https://diy.stackexchange.com",
+ "seed": 9001
+}

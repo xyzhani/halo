@@ -7,7 +7,7 @@
 #        CONFIG     (default halo-coach/train/sft-qwen3-4b-halo-coach-lora.yaml)
 #        TRAIN_SET  (train_v1 default; train_v2 = train_v1 + data/train_v2_extra/train.jsonl)
 #        SKIP_TRAIN (eval-only job)
-#        EVAL_SETS  (default "val"; space list from: val hard)
+#        EVAL_SETS  (default "val"; space list from: val hard real)
 #        ADAPTERS   (extra adapters to score: space list name=/mnt/runs/<run>/model)
 #        MAX_STEPS, EVAL_N, SKIP_BASE_EVAL (optional)
 set -uo pipefail
@@ -42,6 +42,7 @@ with open("halo-coach/data/train_v1/leads.jsonl") as f, open("/tmp/evalsets/val.
 print("val leads", n)
 EOF
 [ -f halo-coach/data/hard_test_v1/leads.jsonl ] && cp halo-coach/data/hard_test_v1/leads.jsonl /tmp/evalsets/hard.jsonl
+[ -f halo-coach/data/real_test_v1/leads.jsonl ] && cp halo-coach/data/real_test_v1/leads.jsonl /tmp/evalsets/real.jsonl
 wc -l /tmp/halo-coach-data/train.jsonl /tmp/evalsets/*.jsonl
 export PYTHONPATH="$W:${PYTHONPATH:-}"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

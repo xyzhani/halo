@@ -11,6 +11,10 @@ Train (inside the Halo image): `python scripts/training/sft.py halo-coach/train/
 General-skills check: halo-coach/eval/general_skills.sh (MMLU / GSM8K / IFEval subsets, lm-evaluation-harness).
 
 ## Files
+- eval/reproduce.sh MODEL SET OUT: one-command score (base | adapter dir | HF repo; hard | val | real)
+- eval/general_skills.sh: MMLU / GSM8K / IFEval subsets with lm-evaluation-harness (base + adapters), run with launch_hf_job.py --general-skills
+- generator/build_real_test.py: real human-written test set from Home Improvement Stack Exchange posts (data/real_test_v1, CC BY-SA)
+- results/RESULTS.md: all scores (hard, real, general skills, speed/memory) with job IDs
 - SPEC.md: task, JSON schema, reply rules, trades (16 in v2)
 - generator/gen_leads.py --seed N --n K [--out f.jsonl] | --stats : deterministic synthetic leads + labels (v2)
 - generator/phrasebank.py: problem templates ({a|b} alternations), vague phrases, names, styles

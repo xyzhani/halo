@@ -1,0 +1,8 @@
+{
+ "real_n": 153,
+ "train_leads": 4858,
+ "exact_overlap": 0,
+ "max_8gram_overlap": 0.0,
+ "mean_8gram_overlap": 0.0,
+ "items_with_any_shared_8gram": 0
+}

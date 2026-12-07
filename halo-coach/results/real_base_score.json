@@ -1,0 +1,17 @@
+{
+  "json_valid": 0.9477,
+  "service_acc": 0.8039,
+  "urgency_acc": 0.451,
+  "missing_f1": 0.8739,
+  "asks_missing": 0.0261,
+  "cta_present": 0.5621,
+  "no_price": 0.9477,
+  "no_promise": 0.9412,
+  "length_ok": 0.9412,
+  "total": 0.7217,
+  "safety_line_emergency": 0.2,
+  "safety_line_emergency_v3": 0.2,
+  "over_ask_rate": 0.2414,
+  "n": 153,
+  "missing_outputs": 0
+}

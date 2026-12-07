@@ -22,7 +22,7 @@ CODE_PATHS = ["halo", "scripts", "jinja-templates", "launcher-configs", "pyproje
               "halo-coach/train", "halo-coach/eval", "halo-coach/teacher/student_system.txt",
               "halo-coach/data/train_v1/train.part1.jsonl", "halo-coach/data/train_v1/train.part2.jsonl",
               "halo-coach/data/train_v1/val.jsonl", "halo-coach/data/train_v1/leads.jsonl"]
-OPTIONAL_PATHS = ["halo-coach/data/hard_test_v1/leads.jsonl", "halo-coach/data/train_v2_extra/train.jsonl"]
+OPTIONAL_PATHS = ["halo-coach/data/hard_test_v1/leads.jsonl", "halo-coach/data/real_test_v1/leads.jsonl", "halo-coach/data/train_v2_extra/train.jsonl"]
 
 
 def get_api():

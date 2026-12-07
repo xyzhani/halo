@@ -149,16 +149,16 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["Qwen/Qwen3-4B-Instruct-2507 (base model)", "flax-sentence-embeddings/stackexchange_title_body_jsonl (Home Improvement Stack Exchange posts, CC BY-SA, real-text test set only)", "EleutherAI lm-evaluation-harness (general-skills check)"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["halo-coach/results/", "halo-coach/data/real_test_v1/", "halo-coach/data/hard_test_v1/"]       # paths with logs, traces or profiles
 agents: [{name: "Muse", model: "Muse Spark (Meta)"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: "All training data is synthetic, so the in-distribution validation score (1.000) is flattered; the hard test uses a different generator and styles. Labels on LLM-written sets come from two agreeing models, not humans. The model drafts replies for a person to send and knows nothing about a real business. English, US-style home services only."     # free form: where it does not help, what it costs, what you did not test
+notes: "Extra checks in halo-coach/results/RESULTS.md: real human-written test (153 Stack Exchange posts) base 0.722 vs ours 0.951; general skills base vs ours MMLU (342) 0.652 vs 0.722, GSM8K (250) 0.724 vs 0.888, IFEval prompt-strict (250) 0.836 vs 0.816; second training seed (run 3) scores 0.994 on the hard test. Speed/memory from Halo efficiency metrics (run 3): 15,240 tokens/s, peak 25.09 GB on one H200."           # free form: anything else the judges should know
+limitations: "All training data is synthetic, so the in-distribution validation score (1.000) is flattered; the hard test uses a different generator and styles. Labels on LLM-written sets come from two agreeing models, not humans. On real human-written text the score is lower (0.951) and urgency is the weakest check (0.830); 3 of 153 real posts got a trade outside the 16. IFEval is 2 points below base. The model drafts replies for a person to send and knows nothing about a real business. English, US-style home services only."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

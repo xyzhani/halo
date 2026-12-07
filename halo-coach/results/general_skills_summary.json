@@ -1,0 +1,29 @@
+{
+ "base": {
+  "mmlu_acc": 0.652046783625731,
+  "gsm8k_strict": 0.724,
+  "gsm8k_flexible": 0.8,
+  "prompt_level_strict_acc": 0.836,
+  "inst_level_strict_acc": 0.8891752577319587,
+  "prompt_level_loose_acc": 0.864,
+  "inst_level_loose_acc": 0.9072164948453608
+ },
+ "run2": {
+  "mmlu_acc": 0.7222222222222222,
+  "gsm8k_strict": 0.888,
+  "gsm8k_flexible": 0.892,
+  "prompt_level_strict_acc": 0.816,
+  "inst_level_strict_acc": 0.8737113402061856,
+  "prompt_level_loose_acc": 0.828,
+  "inst_level_loose_acc": 0.8814432989690721
+ },
+ "run3": {
+  "mmlu_acc": 0.7222222222222222,
+  "gsm8k_strict": 0.884,
+  "gsm8k_flexible": 0.888,
+  "prompt_level_strict_acc": 0.788,
+  "inst_level_strict_acc": 0.8556701030927835,
+  "prompt_level_loose_acc": 0.808,
+  "inst_level_loose_acc": 0.8685567010309279
+ }
+}
