@@ -34,3 +34,15 @@ train samples/s 7.629.
 
 Decision: keep run 2. Run 3 matches it on the hard test and is +0.009 on real text, but drops more on IFEval
 (0.788 vs 0.816) and on the emergency safety step (0.946 vs 0.954).
+
+## Repeats of the eval command (8 Dec 2026)
+
+`SEED=<seed> bash halo-coach/eval/reproduce.sh <base|xyzhani1/halo-coach-qwen3-4b-lora> hard <out>`, one H200 HF Job,
+seeds 42, 43, 44 for each side. Decoding is greedy, so the outputs are byte-identical across seeds.
+
+| Model | seed 42 | seed 43 | seed 44 | mean | spread |
+|---|---|---|---|---|---|
+| Base Qwen3-4B-Instruct-2507 | 0.8111 | 0.8111 | 0.8111 | 0.811 | 0 |
+| Halo Coach (run 2 adapter, public HF repo) | 0.9927 | 0.9927 | 0.9927 | 0.993 | 0 |
+
+One run: 69-84 s (base), 73-76 s (adapter), model download included. Raw scores and output hashes: `repeats_hard.json`.

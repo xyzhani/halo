@@ -4,6 +4,7 @@
 #   bash halo-coach/eval/reproduce.sh [base|<adapter path or HF repo>] [hard|val|real] [out_dir]
 #   bash halo-coach/eval/reproduce.sh base hard /tmp/hc-eval
 #   bash halo-coach/eval/reproduce.sh xyzhani1/halo-coach-qwen3-4b-lora hard /tmp/hc-eval
+# SEED env (default 42) is passed to gen_eval.py; decoding is greedy, so seeds 42/43/44 give the same outputs.
 # Prints the score JSON; the headline is "total" (mean of 9 checks), the emergency safety line is reported apart.
 set -euo pipefail
 MODEL=${1:-xyzhani1/halo-coach-qwen3-4b-lora}

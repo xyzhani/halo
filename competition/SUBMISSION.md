@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: Qwen/Qwen3-4B-Instruct-2507
 - Category (optimization tracks): n/a
 - Reference row (optimization tracks): n/a
-- Best-use tracks: lovable
+- Best-use tracks: lovable (Halo Coach web app, https://halo-coach-app.lovable.app; see "Platforms used" in the write-up, `halo-coach/WRITEUP.md`)
 - Team lead: @xyzhani
 - Branch of the public fork that holds the final code: competition
 
@@ -26,7 +26,9 @@ with teacher replies kept only when they pass the same auto-scorer used for eval
 
 Lead-reply score (mean of 9 auto checks, `halo-coach/eval/score.py`) on `hard_test_v1`, 307 held-out leads
 written by a different model in styles never used in training: base 0.811, Halo Coach 0.993. Greedy decoding,
-bf16, one H200, training seed 42. A second training seed (run 3) scores 0.994.
+bf16, one H200, training seed 42. Measured 3 times per side (eval seeds 42, 43, 44): the same score every time,
+because decoding is greedy and the outputs are byte-identical (`halo-coach/results/repeats_hard.json`). One run of
+the command takes about 1.2 minutes on an H200, model download included. A second training seed (run 3) scores 0.994.
 
 Extra checks (`halo-coach/results/RESULTS.md`): on 153 real human-written posts from Home Improvement Stack
 Exchange, base 0.722 vs ours 0.951. General skills, base vs ours: MMLU (342) 0.652 vs 0.722, GSM8K (250) 0.724
@@ -58,4 +60,4 @@ trade outside the 16. IFEval is 2 points below base. The model drafts replies fo
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @xyzhani, 2026-12-08

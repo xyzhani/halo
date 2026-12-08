@@ -47,6 +47,23 @@ wc -l /tmp/halo-coach-data/train.jsonl /tmp/evalsets/*.jsonl
 export PYTHONPATH="$W:${PYTHONPATH:-}"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
+if [ -n "${REPEATS:-}" ]; then   # repeat the public eval_command: base and the public adapter, seeds 42 43 44
+  mkdir -p "$OUT/repeats"
+  for M in base xyzhani1/halo-coach-qwen3-4b-lora; do
+    T=$( [ "$M" = base ] && echo base || echo lora )
+    for SD in ${REPEAT_SEEDS:-42 43 44}; do
+      D=/tmp/rep_${T}_${SD}; rm -rf "$D"
+      S0=$(date +%s)
+      SEED=$SD bash halo-coach/eval/reproduce.sh "$M" hard "$D" > "$OUT/repeats/${T}_seed${SD}_score.json"
+      RC=$?; S1=$(date +%s)
+      cp "$D"/hard_${T}_outputs.jsonl "$OUT/repeats/${T}_seed${SD}_outputs.jsonl" 2>/dev/null || true
+      echo "{\"model\": \"$T\", \"seed\": $SD, \"exit\": $RC, \"seconds\": $((S1-S0))}" >> "$OUT/repeats/timings.jsonl"
+      echo "== repeat $T seed $SD rc=$RC $((S1-S0))s"; cat "$OUT/repeats/${T}_seed${SD}_score.json"
+    done
+  done
+  echo "[halo-coach] repeats done $(date -u +%FT%TZ)"; exit 0
+fi
+
 if [ -n "${GENERAL_SKILLS:-}" ]; then   # general-skills regression job only (eval/general_skills.sh)
   OUT="$OUT" ADAPTERS="${ADAPTERS:-}" bash halo-coach/eval/general_skills.sh
   echo "[halo-coach] general done exit=$? $(date -u +%FT%TZ)"; exit 0

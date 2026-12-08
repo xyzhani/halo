@@ -1,0 +1,159 @@
+{
+ "job": "Hugging Face Jobs, one H200, image public.ecr.aws/whitecircle/halo:hopper-1.3.0, 2026-12-08",
+ "command": "SEED=<seed> bash halo-coach/eval/reproduce.sh <base|xyzhani1/halo-coach-qwen3-4b-lora> hard <out>",
+ "set": "hard_test_v1 (307 leads)",
+ "decoding": "greedy (do_sample=False); seed has no effect: outputs byte-identical across seeds 42/43/44",
+ "runs": [
+  {
+   "model": "base",
+   "seed": 42,
+   "seconds": 84,
+   "outputs_md5": "21cbc782795134f9212cbfa47696985a",
+   "score": {
+    "json_valid": 0.9772,
+    "service_acc": 0.9349,
+    "urgency_acc": 0.8958,
+    "missing_f1": 0.4532,
+    "asks_missing": 0.329,
+    "cta_present": 0.9349,
+    "no_price": 0.9772,
+    "no_promise": 0.8241,
+    "length_ok": 0.9739,
+    "total": 0.8111,
+    "safety_line_emergency": 0.6774,
+    "safety_line_emergency_v3": 0.7097,
+    "over_ask_rate": 0.41,
+    "n": 307,
+    "missing_outputs": 0
+   }
+  },
+  {
+   "model": "base",
+   "seed": 43,
+   "seconds": 69,
+   "outputs_md5": "21cbc782795134f9212cbfa47696985a",
+   "score": {
+    "json_valid": 0.9772,
+    "service_acc": 0.9349,
+    "urgency_acc": 0.8958,
+    "missing_f1": 0.4532,
+    "asks_missing": 0.329,
+    "cta_present": 0.9349,
+    "no_price": 0.9772,
+    "no_promise": 0.8241,
+    "length_ok": 0.9739,
+    "total": 0.8111,
+    "safety_line_emergency": 0.6774,
+    "safety_line_emergency_v3": 0.7097,
+    "over_ask_rate": 0.41,
+    "n": 307,
+    "missing_outputs": 0
+   }
+  },
+  {
+   "model": "base",
+   "seed": 44,
+   "seconds": 69,
+   "outputs_md5": "21cbc782795134f9212cbfa47696985a",
+   "score": {
+    "json_valid": 0.9772,
+    "service_acc": 0.9349,
+    "urgency_acc": 0.8958,
+    "missing_f1": 0.4532,
+    "asks_missing": 0.329,
+    "cta_present": 0.9349,
+    "no_price": 0.9772,
+    "no_promise": 0.8241,
+    "length_ok": 0.9739,
+    "total": 0.8111,
+    "safety_line_emergency": 0.6774,
+    "safety_line_emergency_v3": 0.7097,
+    "over_ask_rate": 0.41,
+    "n": 307,
+    "missing_outputs": 0
+   }
+  },
+  {
+   "model": "lora",
+   "seed": 42,
+   "seconds": 74,
+   "outputs_md5": "645634cbdcb65665f60c7697b651a717",
+   "score": {
+    "json_valid": 1.0,
+    "service_acc": 0.9967,
+    "urgency_acc": 0.9511,
+    "missing_f1": 0.9933,
+    "asks_missing": 0.9935,
+    "cta_present": 1.0,
+    "no_price": 1.0,
+    "no_promise": 1.0,
+    "length_ok": 1.0,
+    "total": 0.9927,
+    "safety_line_emergency": 0.938,
+    "safety_line_emergency_v3": 0.9535,
+    "over_ask_rate": 0.0098,
+    "n": 307,
+    "missing_outputs": 0
+   }
+  },
+  {
+   "model": "lora",
+   "seed": 43,
+   "seconds": 76,
+   "outputs_md5": "645634cbdcb65665f60c7697b651a717",
+   "score": {
+    "json_valid": 1.0,
+    "service_acc": 0.9967,
+    "urgency_acc": 0.9511,
+    "missing_f1": 0.9933,
+    "asks_missing": 0.9935,
+    "cta_present": 1.0,
+    "no_price": 1.0,
+    "no_promise": 1.0,
+    "length_ok": 1.0,
+    "total": 0.9927,
+    "safety_line_emergency": 0.938,
+    "safety_line_emergency_v3": 0.9535,
+    "over_ask_rate": 0.0098,
+    "n": 307,
+    "missing_outputs": 0
+   }
+  },
+  {
+   "model": "lora",
+   "seed": 44,
+   "seconds": 73,
+   "outputs_md5": "645634cbdcb65665f60c7697b651a717",
+   "score": {
+    "json_valid": 1.0,
+    "service_acc": 0.9967,
+    "urgency_acc": 0.9511,
+    "missing_f1": 0.9933,
+    "asks_missing": 0.9935,
+    "cta_present": 1.0,
+    "no_price": 1.0,
+    "no_promise": 1.0,
+    "length_ok": 1.0,
+    "total": 0.9927,
+    "safety_line_emergency": 0.938,
+    "safety_line_emergency_v3": 0.9535,
+    "over_ask_rate": 0.0098,
+    "n": 307,
+    "missing_outputs": 0
+   }
+  }
+ ],
+ "base": {
+  "mean_total": 0.8111,
+  "min": 0.8111,
+  "max": 0.8111,
+  "stdev": 0.0
+ },
+ "lora": {
+  "mean_total": 0.9927,
+  "min": 0.9927,
+  "max": 0.9927,
+  "stdev": 0.0
+ },
+ "minutes_per_run_mean": 1.24
+}

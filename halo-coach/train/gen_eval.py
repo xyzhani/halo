@@ -32,7 +32,10 @@ def main():
     ap.add_argument("--n", type=int, default=0)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--max-new-tokens", type=int, default=320)
+    ap.add_argument("--seed", type=int, default=int(os.environ.get("SEED", "42")))
     a = ap.parse_args()
+    from transformers import set_seed
+    set_seed(a.seed)  # decoding is greedy, so the seed should not change outputs; set anyway for reruns
 
     leads = [json.loads(l) for l in open(a.leads) if l.strip()]
     if a.n:

@@ -63,6 +63,8 @@ def launch(a):
         env["SKIP_BASE_EVAL"] = "1"
     if a.skip_train:
         env["SKIP_TRAIN"] = "1"
+    if a.repeats:
+        env["REPEATS"] = "1"
     if a.general_skills:
         env["GENERAL_SKILLS"] = "1"
         env.update({k: v for k, v in os.environ.items() if k.startswith("GS_")})
@@ -86,6 +88,7 @@ def main():
     ap.add_argument("--skip-base-eval", action="store_true")
     ap.add_argument("--skip-train", action="store_true")
     ap.add_argument("--general-skills", action="store_true", help="run eval/general_skills.sh (base + --adapters) only")
+    ap.add_argument("--repeats", action="store_true", help="run eval/reproduce.sh on base + public adapter, hard set, seeds 42 43 44")
     ap.add_argument("--config")
     ap.add_argument("--train-set")
     ap.add_argument("--eval-sets", help='e.g. "val hard"')
